@@ -8,6 +8,7 @@ from app.routes import victims
 from app.routes import robots
 from app.routes import missions
 from app.routes import reports
+from app.routes import robot_health
 
 
 app = FastAPI(
@@ -26,6 +27,7 @@ app.include_router(victims.router)
 app.include_router(robots.router)
 app.include_router(missions.router)
 app.include_router(reports.router)
+app.include_router(robot_health.router)
 
 
 @app.get("/")

@@ -7,7 +7,7 @@ class Robot(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    name = Column(String(100))
+    name = Column(String(100), nullable=False)
 
     robot_type = Column(String(100))
 
@@ -18,4 +18,7 @@ class Robot(Base):
 
     battery_level = Column(Integer)
 
-    is_active = Column(Boolean, default=True)
+    is_active = Column(
+        Boolean,
+        default=True
+    )
