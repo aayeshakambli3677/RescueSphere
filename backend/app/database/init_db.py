@@ -10,7 +10,13 @@ from app.models.robot import Robot
 from app.models.mission import Mission
 from app.models.report import Report
 from app.models.robot_health import RobotHealth
-
+from app.models.obstacle import Obstacle
+from app.models.sensor import Sensor
+from app.models.rescue_team import RescueTeam
+from app.models.alert import Alert
+from app.models.notification import Notification
+from app.models.camera import Camera
+from app.models.video import Video
 
 def init_db():
     Base.metadata.create_all(bind=engine)

@@ -9,6 +9,13 @@ from app.routes import robots
 from app.routes import missions
 from app.routes import reports
 from app.routes import robot_health
+from app.routes import sensors
+from app.routes import rescue_teams
+from app.routes import obstacle
+from app.routes import alerts
+from app.routes import notifications
+from app.routes import cameras
+from app.routes import videos
 
 
 app = FastAPI(
@@ -28,6 +35,13 @@ app.include_router(robots.router)
 app.include_router(missions.router)
 app.include_router(reports.router)
 app.include_router(robot_health.router)
+app.include_router(sensors.router)
+app.include_router(rescue_teams.router)
+app.include_router(obstacle.router)
+app.include_router(alerts.router)
+app.include_router(notifications.router)
+app.include_router(cameras.router)
+app.include_router(videos.router)
 
 
 @app.get("/")
