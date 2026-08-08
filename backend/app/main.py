@@ -25,7 +25,10 @@ app = FastAPI(
 )
 
 
+# ==============================
 # Register Routes
+# ==============================
+
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(dashboard.router)
@@ -44,8 +47,13 @@ app.include_router(cameras.router)
 app.include_router(videos.router)
 
 
+# ==============================
+# Home
+# ==============================
+
 @app.get("/")
 def home():
     return {
         "message": "RescueSphere AI Framework Backend Running"
     }
+

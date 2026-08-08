@@ -21,3 +21,4 @@ class DisasterResponse(BaseModel):
 
     class Config:
         from_attributes = True
+

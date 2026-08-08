@@ -2,15 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database.database import get_db
-
-from app.schemas.robot_health import (
-    RobotHealthCreate
-)
-
-from app.services.robot_service import (
-    create_robot_health,
-    get_all_robot_health
-)
+from app.schemas.robot_health import RobotHealthCreate
 
 from app.services.robot_service import (
     create_robot_health,
@@ -18,6 +10,7 @@ from app.services.robot_service import (
     get_robot_health_by_id,
     delete_robot_health
 )
+
 
 router = APIRouter(
     prefix="/robot-health",
@@ -42,6 +35,7 @@ def get_health_records(
 ):
     return get_all_robot_health(db)
 
+
 @router.get("/{health_id}")
 def get_health_record(
     health_id: int,
@@ -62,3 +56,4 @@ def delete_health_record(
         db,
         health_id
     )
+
