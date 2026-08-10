@@ -1,0 +1,414 @@
+.dashboard-content {
+  width: 100%;
+  padding: 0 30px 30px;
+  box-sizing: border-box;
+  color: #e5edf7;
+}
+
+/* ================================
+   STATISTICS
+================================ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: #0b192a;
+  border: 1px solid #1b2a3d;
+  border-radius: 13px;
+  padding: 19px;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #142d4d;
+  color: #60a5fa;
+}
+
+.stat-live {
+  color: #22c55e;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.stat-card h3 {
+  margin: 17px 0 2px;
+  font-size: 28px;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #9aaabd;
+  font-size: 12px;
+}
+
+.stat-status {
+  display: block;
+  margin-top: 10px;
+  color: #52657c;
+  font-size: 10px;
+}
+
+/* ================================
+   DASHBOARD GRID
+================================ */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel {
+  background: #0b192a;
+  border: 1px solid #1b2a3d;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+/* ================================
+   PANEL HEADER
+================================ */
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 20px;
+  border-bottom: 1px solid #1b2a3d;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.panel-header p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.view-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: #60a5fa;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.view-button:hover {
+  color: #93c5fd;
+}
+
+/* ================================
+   RESCUE MAP
+================================ */
+
+.rescue-map {
+  height: 310px;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(37, 99, 235, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(37, 99, 235, 0.07) 1px,
+      transparent 1px
+    ),
+    #091a2c;
+
+  background-size: 38px 38px;
+}
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      35deg,
+      transparent 48%,
+      rgba(71, 105, 137, 0.25) 49%,
+      transparent 51%
+    ),
+    linear-gradient(
+      -20deg,
+      transparent 48%,
+      rgba(71, 105, 137, 0.2) 49%,
+      transparent 51%
+    );
+}
+
+.map-point {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 9px;
+}
+
+.map-point span {
+  width: 10px;
+  height: 10px;
+  display: block;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 15px #3b82f6;
+}
+
+.point-one {
+  left: 28%;
+  top: 35%;
+}
+
+.point-two {
+  left: 63%;
+  top: 58%;
+}
+
+.point-two span {
+  background: #ef4444;
+  box-shadow: 0 0 15px #ef4444;
+}
+
+.point-three {
+  left: 48%;
+  top: 72%;
+}
+
+.point-three span {
+  background: #f59e0b;
+  box-shadow: 0 0 15px #f59e0b;
+}
+
+.map-center {
+  position: absolute;
+  left: 52%;
+  top: 38%;
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid #2563eb;
+  color: #60a5fa;
+}
+
+/* ================================
+   ALERTS
+================================ */
+
+.alert-count {
+  min-width: 28px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(220, 38, 38, 0.15);
+  color: #f87171;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.alert-list {
+  padding: 8px 20px;
+}
+
+.alert-item {
+  display: flex;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #16263a;
+}
+
+.alert-item:last-child {
+  border-bottom: none;
+}
+
+.alert-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+}
+
+.critical .alert-icon {
+  background: rgba(220, 38, 38, 0.15);
+  color: #f87171;
+}
+
+.warning .alert-icon {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.info .alert-icon {
+  background: rgba(37, 99, 235, 0.15);
+  color: #60a5fa;
+}
+
+.alert-item strong {
+  display: block;
+  font-size: 12px;
+}
+
+.alert-item p {
+  margin: 4px 0;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.alert-item span {
+  color: #475569;
+  font-size: 9px;
+}
+
+/* ================================
+   MISSIONS
+================================ */
+
+.missions-panel {
+  margin-bottom: 20px;
+}
+
+.mission-table {
+  padding: 5px 20px 12px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns:
+    1fr
+    1.6fr
+    0.8fr
+    0.9fr
+    1.1fr;
+
+  align-items: center;
+
+  min-height: 50px;
+
+  border-bottom: 1px solid #16263a;
+
+  font-size: 11px;
+  color: #9aaabd;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-head {
+  min-height: 38px;
+  color: #52657c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.table-row strong {
+  color: #dbeafe;
+}
+
+.priority {
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.priority.high {
+  background: rgba(220, 38, 38, 0.12);
+  color: #f87171;
+}
+
+.priority.medium {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.mission-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #4ade80;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .dashboard-content {
+    padding: 0 20px 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-content {
+    padding: 0 15px 15px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-table {
+    overflow-x: auto;
+  }
+
+  .table-row {
+    min-width: 650px;
+  }
+
+  .rescue-map {
+    height: 260px;
+  }
+}

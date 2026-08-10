@@ -1,0 +1,188 @@
+.topbar {
+  width: 100%;
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 18px 30px;
+
+  box-sizing: border-box;
+
+  background: #07111f;
+  border-bottom: 1px solid #1b2a3d;
+}
+
+/* Heading */
+
+.topbar-heading {
+  min-width: 0;
+}
+
+.header-label {
+  margin: 0 0 6px;
+
+  color: #3b82f6;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.topbar h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.header-description {
+  margin: 7px 0 0;
+
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Actions */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  flex-shrink: 0;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #22c55e;
+  font-size: 12px;
+}
+
+.topbar-notification {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #1b2a3d;
+  border-radius: 8px;
+
+  background: #0d1d30;
+  color: #cbd5e1;
+
+  cursor: pointer;
+}
+
+.topbar-notification:hover {
+  background: #142d4d;
+}
+
+.topbar-notification span {
+  position: absolute;
+
+  top: -5px;
+  right: -5px;
+
+  min-width: 17px;
+  height: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #dc2626;
+  color: #ffffff;
+
+  font-size: 9px;
+}
+
+/* User */
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding-left: 20px;
+
+  border-left: 1px solid #1b2a3d;
+}
+
+.profile-avatar {
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #2563eb;
+
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.user-profile strong,
+.user-profile span {
+  display: block;
+}
+
+.user-profile strong {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.user-profile span {
+  margin-top: 3px;
+
+  color: #64748b;
+  font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .connection-status {
+    display: none;
+  }
+
+  .topbar {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 16px;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+
+  .profile-info {
+    display: none;
+  }
+
+  .user-profile {
+    padding-left: 0;
+    border-left: none;
+  }
+}

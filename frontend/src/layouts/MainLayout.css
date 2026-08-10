@@ -1,0 +1,31 @@
+.app-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #07111f;
+  color: #ffffff;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  background: #07111f;
+  overflow-x: hidden;
+}
+
+.page-content {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .app-layout {
+    display: block;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+}

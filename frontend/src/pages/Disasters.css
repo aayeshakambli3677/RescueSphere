@@ -1,0 +1,326 @@
+
+.disasters-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #07111f;
+  color: #e5edf7;
+}
+
+.disasters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.disasters-label {
+  margin: 0 0 6px;
+  color: #3b82f6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.disasters-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.disasters-header p:last-child {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.report-disaster-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.disaster-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.disaster-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #1b2a3d;
+  border-radius: 12px;
+  background: #0b192a;
+}
+
+.disaster-summary-card strong,
+.disaster-summary-card span {
+  display: block;
+}
+
+.disaster-summary-card strong {
+  font-size: 23px;
+}
+
+.disaster-summary-card span {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.disaster-summary-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.disaster-summary-icon.total {
+  color: #60a5fa;
+  background: #142d4d;
+}
+
+.disaster-summary-icon.active {
+  color: #f97316;
+  background: rgba(249, 115, 22, 0.1);
+}
+
+.disaster-summary-icon.critical {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.disaster-summary-icon.victims {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.disaster-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.disaster-toolbar h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.disaster-toolbar span {
+  display: block;
+  margin-top: 4px;
+  color: #52657c;
+  font-size: 10px;
+}
+
+.disaster-toolbar select {
+  padding: 9px 12px;
+  border: 1px solid #26384e;
+  border-radius: 7px;
+  background: #0b192a;
+  color: #cbd5e1;
+}
+
+.disaster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.disaster-card {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 25px;
+  padding: 18px;
+  border: 1px solid #1b2a3d;
+  border-radius: 12px;
+  background: #0b192a;
+}
+
+.disaster-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.disaster-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.disaster-main {
+  min-width: 0;
+}
+
+.disaster-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.disaster-title-row h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.severity {
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.severity.critical {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.severity.high {
+  color: #fb923c;
+  background: rgba(249, 115, 22, 0.1);
+}
+
+.severity.medium {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.disaster-id {
+  display: block;
+  margin-top: 5px;
+  color: #52657c;
+  font-size: 9px;
+}
+
+.disaster-details {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.disaster-details span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+.disaster-stats {
+  display: flex;
+  gap: 18px;
+}
+
+.disaster-stats div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.disaster-stats strong {
+  font-size: 13px;
+}
+
+.disaster-stats span {
+  color: #52657c;
+  font-size: 8px;
+}
+
+.disaster-stats svg {
+  color: #64748b;
+}
+
+.disaster-status {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.incident-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.incident-status.active {
+  color: #f87171;
+}
+
+.incident-status.under-control {
+  color: #fbbf24;
+}
+
+.incident-status.resolved {
+  color: #4ade80;
+}
+
+.disaster-status button {
+  padding: 7px 10px;
+  border: 1px solid #26384e;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.disaster-status button:hover {
+  background: #142033;
+  color: white;
+}
+
+@media (max-width: 1000px) {
+  .disaster-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .disaster-card {
+    grid-template-columns: 1fr;
+  }
+
+  .disaster-status {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 600px) {
+  .disasters-page {
+    padding: 20px;
+  }
+
+  .disasters-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .disaster-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .disaster-details {
+    flex-direction: column;
+    gap: 7px;
+  }
+}

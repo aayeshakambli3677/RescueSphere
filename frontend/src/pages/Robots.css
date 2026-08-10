@@ -1,0 +1,399 @@
+.robots-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #07111f;
+  color: #e5edf7;
+}
+
+.robots-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.robots-label {
+  margin: 0 0 6px;
+  color: #3b82f6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.robots-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.robots-header p:last-child {
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.add-robot-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.robot-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.robot-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: #0b192a;
+  border: 1px solid #1b2a3d;
+  border-radius: 12px;
+}
+
+.robot-summary-card svg {
+  width: 24px;
+  color: #60a5fa;
+}
+
+.robot-summary-card strong,
+.robot-summary-card span {
+  display: block;
+}
+
+.robot-summary-card strong {
+  font-size: 23px;
+}
+
+.robot-summary-card span {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.robot-summary-card.online svg {
+  color: #22c55e;
+}
+
+.robot-summary-card.mission svg {
+  color: #f59e0b;
+}
+
+.robot-summary-card.offline svg {
+  color: #ef4444;
+}
+
+.robot-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.robot-search {
+  flex: 1;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 44px;
+  background: #0b192a;
+  border: 1px solid #1b2a3d;
+  border-radius: 9px;
+  color: #64748b;
+}
+
+.robot-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.robot-toolbar select {
+  padding: 0 15px;
+  background: #0b192a;
+  border: 1px solid #1b2a3d;
+  border-radius: 9px;
+  color: #cbd5e1;
+}
+
+.robot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.robot-card {
+  padding: 20px;
+  background: #0b192a;
+  border: 1px solid #1b2a3d;
+  border-radius: 13px;
+}
+
+.robot-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.robot-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #142d4d;
+  color: #60a5fa;
+}
+
+.robot-status {
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.robot-status.online {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.robot-status.mission {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.robot-status.offline {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.robot-info {
+  margin: 18px 0;
+}
+
+.robot-info h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.robot-id {
+  color: #52657c;
+  font-size: 10px;
+}
+
+.robot-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.robot-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 14px 0;
+  border-top: 1px solid #16263a;
+  border-bottom: 1px solid #16263a;
+}
+
+.robot-metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.robot-metric svg {
+  color: #60a5fa;
+}
+
+.robot-metric span,
+.robot-metric strong {
+  display: block;
+}
+
+.robot-metric span {
+  color: #52657c;
+  font-size: 9px;
+}
+
+.robot-metric strong {
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+.robot-details {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid #24364d;
+  border-radius: 7px;
+  background: transparent;
+  color: #60a5fa;
+  cursor: pointer;
+}
+
+.robot-details:hover {
+  background: #142d4d;
+}
+
+@media (max-width: 900px) {
+  .robot-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .robot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .robots-page {
+    padding: 20px;
+  }
+
+  .robots-header {
+    flex-direction: column;
+  }
+
+  .robot-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .robot-metrics {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+.robot-message {
+  padding: 40px;
+  text-align: center;
+  color: #94a3b8;
+  background: #0b192a;
+  border: 1px solid #1b2a3d;
+  border-radius: 12px;
+}
+
+.robot-error {
+  padding: 20px;
+  margin-bottom: 20px;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+}
+
+.robot-type {
+  margin-top: 8px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.robot-delete {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 7px;
+  background: transparent;
+  color: #f87171;
+  cursor: pointer;
+}
+
+.robot-delete:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.robot-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+}
+
+.robot-modal-content {
+  width: 100%;
+  max-width: 450px;
+  padding: 25px;
+  background: #0b192a;
+  border: 1px solid #26384e;
+  border-radius: 14px;
+}
+
+.robot-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.robot-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.robot-modal-header button {
+  display: flex;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.robot-modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.robot-modal-content label {
+  margin-top: 8px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.robot-modal-content input {
+  padding: 11px 12px;
+  border: 1px solid #26384e;
+  border-radius: 7px;
+  outline: none;
+  background: #07111f;
+  color: white;
+}
+
+.robot-modal-content input:focus {
+  border-color: #3b82f6;
+}
+
+.save-robot-btn {
+  margin-top: 15px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
