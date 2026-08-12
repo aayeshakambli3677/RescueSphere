@@ -1,0 +1,64 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html,
+body,
+#root {
+
+  width: 100%;
+
+  min-height: 100%;
+
+}
+
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  background-image: url("./assets/image.jpg");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
+  background-attachment: fixed;
+
+  min-height: 100vh;
+
+  color: #333;
+
+}
+
+
+#root {
+
+  min-height: 100vh;
+
+}
+
+
+/* Common */
+
+button {
+
+  border: none;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+}
+
+
+a {
+
+  text-decoration: none;
+
+}
