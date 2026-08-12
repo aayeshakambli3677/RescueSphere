@@ -19,10 +19,14 @@ import "./Robots.css";
 
 function Robots() {
   const [robots, setRobots] = useState([]);
+  const [allRobots, setAllRobots] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [showForm, setShowForm] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -30,6 +34,7 @@ function Robots() {
     battery_level: "",
   });
 
+  // Load robots from backend
   const loadRobots = async () => {
     try {
       setLoading(true);
@@ -37,11 +42,16 @@ function Robots() {
 
       const data = await getRobots();
 
-      setRobots(data);
+      const robotData = Array.isArray(data) ? data : [];
+
+      setRobots(robotData);
+      setAllRobots(robotData);
     } catch (err) {
-      console.error(err);
+      console.error("Failed to load robots:", err);
+
       setError(
-        "Unable to load robots. Please check whether the backend is running."
+        err.response?.data?.detail ||
+          "Unable to load robots. Please check whether the backend is running."
       );
     } finally {
       setLoading(false);
@@ -52,6 +62,7 @@ function Robots() {
     loadRobots();
   }, []);
 
+  // Form input change
   const handleChange = (event) => {
     setFormData({
       ...formData,
@@ -59,17 +70,24 @@ function Robots() {
     });
   };
 
+  // Add robot
   const handleAddRobot = async (event) => {
     event.preventDefault();
 
+    if (creating) return;
+
     try {
+      setCreating(true);
+
       const robotData = {
-        name: formData.name,
-        robot_type: formData.robot_type,
+        name: formData.name.trim(),
+        robot_type: formData.robot_type.trim(),
         battery_level: Number(formData.battery_level),
       };
 
       await createRobot(robotData);
+
+      alert("Robot created successfully!");
 
       setFormData({
         name: "",
@@ -81,15 +99,18 @@ function Robots() {
 
       await loadRobots();
     } catch (err) {
-      console.error(err);
+      console.error("Failed to create robot:", err);
 
       alert(
         err.response?.data?.detail ||
           "Failed to create robot."
       );
+    } finally {
+      setCreating(false);
     }
   };
 
+  // Delete robot
   const handleDelete = async (robotId) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this robot?"
@@ -98,6 +119,8 @@ function Robots() {
     if (!confirmed) return;
 
     try {
+      setDeletingId(robotId);
+
       await deleteRobot(robotId);
 
       setRobots((currentRobots) =>
@@ -105,20 +128,50 @@ function Robots() {
           (robot) => robot.id !== robotId
         )
       );
+
+      setAllRobots((currentRobots) =>
+        currentRobots.filter(
+          (robot) => robot.id !== robotId
+        )
+      );
+
+      alert("Robot deleted successfully!");
     } catch (err) {
-      console.error(err);
+      console.error("Failed to delete robot:", err);
 
       alert(
         err.response?.data?.detail ||
           "Failed to delete robot."
       );
+    } finally {
+      setDeletingId(null);
     }
   };
 
+  // Search robots
+  const handleSearch = (event) => {
+    const search = event.target.value
+      .toLowerCase()
+      .trim();
+
+    if (!search) {
+      setRobots(allRobots);
+      return;
+    }
+
+    const filteredRobots = allRobots.filter((robot) =>
+      robot.name?.toLowerCase().includes(search)
+    );
+
+    setRobots(filteredRobots);
+  };
+
+  // Active robot count
   const onlineCount = robots.filter(
     (robot) =>
       robot.is_active === true ||
-      robot.status?.toLowerCase() === "online"
+      robot.status?.toLowerCase() === "online" ||
+      robot.status?.toLowerCase() === "active"
   ).length;
 
   return (
@@ -152,21 +205,25 @@ function Robots() {
       <div className="robot-summary">
 
         <div className="robot-summary-card">
+
           <Bot />
 
           <div>
             <strong>{robots.length}</strong>
             <span>Total Robots</span>
           </div>
+
         </div>
 
         <div className="robot-summary-card online">
+
           <CircleCheck />
 
           <div>
             <strong>{onlineCount}</strong>
             <span>Active Robots</span>
           </div>
+
         </div>
 
       </div>
@@ -174,22 +231,14 @@ function Robots() {
       <div className="robot-toolbar">
 
         <div className="robot-search">
+
           <Search size={18} />
 
           <input
             placeholder="Search robots..."
-            onChange={(event) => {
-              const search = event.target.value.toLowerCase();
-
-              setRobots((current) =>
-                current.filter((robot) =>
-                  robot.name
-                    ?.toLowerCase()
-                    .includes(search)
-                )
-              );
-            }}
+            onChange={handleSearch}
           />
+
         </div>
 
       </div>
@@ -206,108 +255,120 @@ function Robots() {
         </div>
       )}
 
-      {!loading && !error && robots.length === 0 && (
-        <div className="robot-message">
-          No robots found. Add your first rescue robot.
-        </div>
-      )}
+      {!loading &&
+        !error &&
+        robots.length === 0 && (
+          <div className="robot-message">
+            No robots found. Add your first rescue robot.
+          </div>
+        )}
 
-      {!loading && !error && robots.length > 0 && (
+      {!loading &&
+        !error &&
+        robots.length > 0 && (
 
-        <div className="robot-grid">
+          <div className="robot-grid">
 
-          {robots.map((robot) => (
+            {robots.map((robot) => (
 
-            <div
-              className="robot-card"
-              key={robot.id}
-            >
-
-              <div className="robot-card-top">
-
-                <div className="robot-icon">
-                  <Bot size={28} />
-                </div>
-
-                <span
-                  className={`robot-status ${
-                    robot.is_active
-                      ? "online"
-                      : "offline"
-                  }`}
-                >
-                  {robot.is_active
-                    ? "Active"
-                    : "Inactive"}
-                </span>
-
-              </div>
-
-              <div className="robot-info">
-
-                <h2>{robot.name}</h2>
-
-                <span className="robot-id">
-                  Robot ID: {robot.id}
-                </span>
-
-                <p className="robot-type">
-                  Type: {robot.robot_type}
-                </p>
-
-              </div>
-
-              <div className="robot-metrics">
-
-                <div className="robot-metric">
-                  <Battery size={18} />
-
-                  <div>
-                    <span>
-                      Battery
-                    </span>
-
-                    <strong>
-                      {robot.battery_level}%
-                    </strong>
-                  </div>
-                </div>
-
-                <div className="robot-metric">
-
-                  <CircleCheck size={18} />
-
-                  <div>
-                    <span>
-                      Status
-                    </span>
-
-                    <strong>
-                      {robot.status || "Available"}
-                    </strong>
-                  </div>
-
-                </div>
-
-              </div>
-
-              <button
-                className="robot-delete"
-                onClick={() =>
-                  handleDelete(robot.id)
-                }
+              <div
+                className="robot-card"
+                key={robot.id}
               >
-                <Trash2 size={16} />
-                Delete Robot
-              </button>
 
-            </div>
+                <div className="robot-card-top">
 
-          ))}
+                  <div className="robot-icon">
+                    <Bot size={28} />
+                  </div>
 
-        </div>
+                  <span
+                    className={`robot-status ${
+                      robot.is_active
+                        ? "online"
+                        : "offline"
+                    }`}
+                  >
+                    {robot.is_active
+                      ? "Active"
+                      : "Inactive"}
+                  </span>
 
-      )}
+                </div>
+
+                <div className="robot-info">
+
+                  <h2>{robot.name}</h2>
+
+                  <span className="robot-id">
+                    Robot ID: {robot.id}
+                  </span>
+
+                  <p className="robot-type">
+                    Type: {robot.robot_type}
+                  </p>
+
+                </div>
+
+                <div className="robot-metrics">
+
+                  <div className="robot-metric">
+
+                    <Battery size={18} />
+
+                    <div>
+                      <span>
+                        Battery
+                      </span>
+
+                      <strong>
+                        {robot.battery_level ?? 0}%
+                      </strong>
+                    </div>
+
+                  </div>
+
+                  <div className="robot-metric">
+
+                    <CircleCheck size={18} />
+
+                    <div>
+                      <span>
+                        Status
+                      </span>
+
+                      <strong>
+                        {robot.status || "Available"}
+                      </strong>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <button
+                  className="robot-delete"
+                  onClick={() =>
+                    handleDelete(robot.id)
+                  }
+                  disabled={deletingId === robot.id}
+                >
+
+                  <Trash2 size={16} />
+
+                  {deletingId === robot.id
+                    ? "Deleting..."
+                    : "Delete Robot"}
+
+                </button>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        )}
 
       {showForm && (
 
@@ -320,6 +381,7 @@ function Robots() {
               <h2>Add Rescue Robot</h2>
 
               <button
+                type="button"
                 onClick={() =>
                   setShowForm(false)
                 }
@@ -373,8 +435,11 @@ function Robots() {
               <button
                 type="submit"
                 className="save-robot-btn"
+                disabled={creating}
               >
-                Add Robot
+                {creating
+                  ? "Adding..."
+                  : "Add Robot"}
               </button>
 
             </form>

@@ -337,3 +337,141 @@
     flex-wrap: wrap;
   }
 }
+
+/* ================================
+   VIEW MISSION MODAL
+================================ */
+
+.mission-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.mission-modal-content {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: #0b192a;
+
+  border: 1px solid #1b2a3d;
+
+  border-radius: 14px;
+
+  padding: 22px;
+
+  color: #e5edf7;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.mission-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid #1b2a3d;
+}
+
+.mission-modal-header h2 {
+  margin: 0;
+
+  font-size: 18px;
+}
+
+.mission-modal-header span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.mission-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  cursor: pointer;
+}
+
+.mission-modal-close:hover {
+  color: #ffffff;
+}
+
+.mission-modal-body {
+  padding: 10px 0;
+}
+
+.mission-detail-row {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid #16263a;
+
+  font-size: 12px;
+}
+
+.mission-detail-row strong {
+  color: #94a3b8;
+}
+
+.mission-detail-row span {
+  color: #e5edf7;
+
+  text-align: right;
+}
+
+.mission-modal-footer {
+  display: flex;
+
+  justify-content: flex-end;
+
+  padding-top: 15px;
+}
+
+.mission-modal-footer button {
+  border: none;
+
+  border-radius: 7px;
+
+  padding: 9px 18px;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.mission-modal-footer button:hover {
+  background: #1d4ed8;
+}

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 
 import {
   Activity,
@@ -11,83 +12,96 @@ import {
   Wifi,
 } from "lucide-react";
 
+import { getSensors } from "../services/sensorService";
+
 import "./Sensors.css";
 
-const sensors = [
-  {
-    id: "SN-001",
-    name: "Temperature Sensor",
-    type: "Temperature",
-    location: "Rescue Scout 01",
-    value: "38",
-    unit: "°C",
-    status: "Normal",
-    icon: Thermometer,
-  },
-  {
-    id: "SN-002",
-    name: "Gas Detection Sensor",
-    type: "Gas",
-    location: "Rescue Scout 02",
-    value: "12",
-    unit: "PPM",
-    status: "Normal",
-    icon: Wind,
-  },
-  {
-    id: "SN-003",
-    name: "Flame Sensor",
-    type: "Flame",
-    location: "Rescue Scout 03",
-    value: "Detected",
-    unit: "",
-    status: "Warning",
-    icon: Flame,
-  },
-  {
-    id: "SN-004",
-    name: "Distance Sensor",
-    type: "Ultrasonic",
-    location: "Rescue Scout 01",
-    value: "2.4",
-    unit: "m",
-    status: "Normal",
-    icon: Gauge,
-  },
-  {
-    id: "SN-005",
-    name: "Battery Sensor",
-    type: "Battery",
-    location: "Rescue Scout 04",
-    value: "21",
-    unit: "%",
-    status: "Critical",
-    icon: Battery,
-  },
-  {
-    id: "SN-006",
-    name: "Signal Sensor",
-    type: "Network",
-    location: "Rescue Scout 02",
-    value: "Strong",
-    unit: "",
-    status: "Normal",
-    icon: Wifi,
-  },
-];
-
 function Sensors() {
+  const [sensors, setSensors] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadSensors = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await getSensors();
+
+      if (Array.isArray(data)) {
+        setSensors(data);
+      } else {
+        setSensors([]);
+      }
+    } catch (err) {
+      console.error("Failed to load sensors:", err);
+
+      setError(
+        err.response?.data?.detail ||
+          "Unable to load sensors. Please check whether the backend is running."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadSensors();
+  }, []);
+
   const normal = sensors.filter(
-    (sensor) => sensor.status === "Normal"
+    (sensor) =>
+      String(sensor.status).toLowerCase() === "normal"
   ).length;
 
   const warning = sensors.filter(
-    (sensor) => sensor.status === "Warning"
+    (sensor) =>
+      String(sensor.status).toLowerCase() === "warning"
   ).length;
 
   const critical = sensors.filter(
-    (sensor) => sensor.status === "Critical"
+    (sensor) =>
+      String(sensor.status).toLowerCase() === "critical"
   ).length;
+
+  const getSensorIcon = (type) => {
+    const sensorType = String(type || "").toLowerCase();
+
+    if (sensorType.includes("temperature")) {
+      return Thermometer;
+    }
+
+    if (
+      sensorType.includes("gas") ||
+      sensorType.includes("air")
+    ) {
+      return Wind;
+    }
+
+    if (sensorType.includes("flame")) {
+      return Flame;
+    }
+
+    if (
+      sensorType.includes("distance") ||
+      sensorType.includes("ultrasonic")
+    ) {
+      return Gauge;
+    }
+
+    if (sensorType.includes("battery")) {
+      return Battery;
+    }
+
+    if (
+      sensorType.includes("network") ||
+      sensorType.includes("signal")
+    ) {
+      return Wifi;
+    }
+
+    return Activity;
+  };
 
   return (
     <div className="sensors-page">
@@ -178,75 +192,109 @@ function Sensors() {
 
       </div>
 
-      <div className="sensor-grid">
+      {loading && (
+        <div className="sensor-message">
+          Loading sensors...
+        </div>
+      )}
 
-        {sensors.map((sensor) => {
+      {error && (
+        <div className="sensor-error">
+          {error}
+        </div>
+      )}
 
-          const Icon = sensor.icon;
+      {!loading && !error && sensors.length === 0 && (
+        <div className="sensor-message">
+          No sensor records found.
+        </div>
+      )}
 
-          return (
-            <div
-              className="sensor-card"
-              key={sensor.id}
-            >
+      {!loading && !error && sensors.length > 0 && (
 
-              <div className="sensor-card-top">
+        <div className="sensor-grid">
 
-                <div className="sensor-icon">
-                  <Icon size={23} />
+          {sensors.map((sensor) => {
+
+            const Icon = getSensorIcon(
+              sensor.sensor_type
+            );
+
+            return (
+              <div
+                className="sensor-card"
+                key={sensor.id}
+              >
+
+                <div className="sensor-card-top">
+
+                  <div className="sensor-icon">
+                    <Icon size={23} />
+                  </div>
+
+                  <span
+                    className={`sensor-status ${String(
+                      sensor.status || ""
+                    ).toLowerCase()}`}
+                  >
+                    {sensor.status}
+                  </span>
+
                 </div>
 
-                <span
-                  className={`sensor-status ${sensor.status.toLowerCase()}`}
-                >
-                  {sensor.status}
-                </span>
+                <div className="sensor-info">
+
+                  <h3>
+                    {sensor.sensor_name}
+                  </h3>
+
+                  <span className="sensor-id">
+                    SN-{String(sensor.id).padStart(3, "0")}
+                  </span>
+
+                </div>
+
+                <div className="sensor-value">
+
+                  <strong>
+                    {sensor.sensor_value}
+                  </strong>
+
+                  <span>
+                    {sensor.unit}
+                  </span>
+
+                </div>
+
+                <div className="sensor-location">
+
+                  <MapPin size={14} />
+
+                  <span>
+                    Sensor ID: {sensor.id}
+                  </span>
+
+                </div>
+
+                <div className="sensor-footer">
+
+                  <span>
+                    Type
+                  </span>
+
+                  <strong>
+                    {sensor.sensor_type}
+                  </strong>
+
+                </div>
 
               </div>
+            );
+          })}
 
-              <div className="sensor-info">
+        </div>
 
-                <h3>{sensor.name}</h3>
-
-                <span className="sensor-id">
-                  {sensor.id}
-                </span>
-
-              </div>
-
-              <div className="sensor-value">
-
-                <strong>{sensor.value}</strong>
-
-                <span>{sensor.unit}</span>
-
-              </div>
-
-              <div className="sensor-location">
-
-                <MapPin size={14} />
-
-                <span>{sensor.location}</span>
-
-              </div>
-
-              <div className="sensor-footer">
-
-                <span>
-                  Type
-                </span>
-
-                <strong>
-                  {sensor.type}
-                </strong>
-
-              </div>
-
-            </div>
-          );
-        })}
-
-      </div>
+      )}
 
     </div>
   );

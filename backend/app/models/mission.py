@@ -9,17 +9,52 @@ class Mission(Base):
 
     disaster_id = Column(
         Integer,
-        ForeignKey("disasters.id")
+        ForeignKey("disasters.id"),
+        nullable=True
     )
 
     robot_id = Column(
         Integer,
-        ForeignKey("robots.id")
+        ForeignKey("robots.id"),
+        nullable=True
     )
 
-    mission_type = Column(String(100))
+    mission_type = Column(
+        String(100),
+        nullable=False
+    )
+
+    location = Column(
+        String(255),
+        nullable=True
+    )
+
+    team = Column(
+        String(100),
+        nullable=True
+    )
+
+    priority = Column(
+        String(50),
+        default="Medium"
+    )
 
     status = Column(
         String(50),
-        default="pending"
+        default="Pending"
+    )
+
+    progress = Column(
+        Integer,
+        default=0
+    )
+
+    victims = Column(
+        Integer,
+        default=0
+    )
+
+    start_time = Column(
+        String(20),
+        nullable=True
     )

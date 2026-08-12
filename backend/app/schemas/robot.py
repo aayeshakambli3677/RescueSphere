@@ -1,9 +1,11 @@
 from pydantic import BaseModel
 
+
 class RobotCreate(BaseModel):
     name: str
     robot_type: str
     battery_level: int
+
 
 class RobotResponse(RobotCreate):
     id: int

@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes import auth
 from app.routes import users
@@ -17,12 +18,41 @@ from app.routes import notifications
 from app.routes import cameras
 from app.routes import videos
 
+from app.database import database
+
 
 app = FastAPI(
     title="RescueSphere AI Framework",
     description="AI-powered disaster rescue management system",
     version="1.0"
 )
+
+
+# ==============================
+# CORS Configuration
+# ==============================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# ==============================
+# Database Initialization
+# ==============================
+
+@app.on_event("startup")
+def startup():
+    database.init_db()
 
 
 # ==============================
@@ -56,4 +86,3 @@ def home():
     return {
         "message": "RescueSphere AI Framework Backend Running"
     }
-

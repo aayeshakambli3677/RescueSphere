@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import {
   Bell,
   CheckCircle2,
@@ -9,203 +11,526 @@ import {
   TriangleAlert,
 } from "lucide-react";
 
+import {
+  getNotifications,
+  markNotificationAsRead,
+} from "../services/notificationService";
+
 import "./Notifications.css";
 
-const notifications = [
-  {
-    id: 1,
-    title: "Victim Detected",
-    message: "AI detected a possible victim in North Zone.",
-    time: "2 minutes ago",
-    type: "critical",
-    location: "North Zone",
-    unread: true,
-  },
-  {
-    id: 2,
-    title: "Robot Battery Low",
-    message: "Rescue Scout 03 battery level is below 30%.",
-    time: "11 minutes ago",
-    type: "warning",
-    location: "East Sector",
-    unread: true,
-  },
-  {
-    id: 3,
-    title: "Mission Started",
-    message: "Rescue Mission RM-004 has started successfully.",
-    time: "24 minutes ago",
-    type: "info",
-    location: "Central District",
-    unread: false,
-  },
-  {
-    id: 4,
-    title: "Robot Connected",
-    message: "Rescue Scout 01 is now connected to the network.",
-    time: "38 minutes ago",
-    type: "success",
-    location: "North Zone",
-    unread: false,
-  },
-  {
-    id: 5,
-    title: "Obstacle Detected",
-    message: "Obstacle detected on the current robot route.",
-    time: "1 hour ago",
-    type: "warning",
-    location: "South Zone",
-    unread: false,
-  },
-];
 
 function Notifications() {
+
+  const [notifications, setNotifications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+
+  const loadNotifications = async () => {
+
+    try {
+
+      setLoading(true);
+      setError("");
+
+      const data = await getNotifications();
+
+      setNotifications(data);
+
+    } catch (err) {
+
+      console.error(
+        "Error loading notifications:",
+        err
+      );
+
+      setError(
+        "Unable to load notifications. Please check whether the backend is running."
+      );
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  };
+
+
+  useEffect(() => {
+
+    loadNotifications();
+
+  }, []);
+
+
   const unreadCount = notifications.filter(
-    (notification) => notification.unread
+    (notification) =>
+      !notification.is_read
   ).length;
 
+
+  const getNotificationType = (notification) => {
+
+    const type =
+      notification.notification_type?.toLowerCase();
+
+    if (
+      type === "critical" ||
+      type === "warning" ||
+      type === "info" ||
+      type === "success"
+    ) {
+      return type;
+    }
+
+    return "info";
+  };
+
+
+  const formatTime = (date) => {
+
+    if (!date) {
+      return "--";
+    }
+
+    const notificationDate =
+      new Date(date);
+
+    return notificationDate.toLocaleString(
+      [],
+      {
+        hour: "2-digit",
+        minute: "2-digit",
+        day: "2-digit",
+        month: "short",
+      }
+    );
+
+  };
+
+
+  const handleMarkAsRead = async (
+    notificationId
+  ) => {
+
+    try {
+
+      await markNotificationAsRead(
+        notificationId
+      );
+
+      await loadNotifications();
+
+    } catch (err) {
+
+      console.error(
+        "Error marking notification as read:",
+        err
+      );
+
+      setError(
+        "Unable to mark notification as read."
+      );
+
+    }
+
+  };
+
+
+  const handleMarkAllAsRead = async () => {
+
+    try {
+
+      const unreadNotifications =
+        notifications.filter(
+          (notification) =>
+            !notification.is_read
+        );
+
+      for (
+        const notification
+        of unreadNotifications
+      ) {
+
+        await markNotificationAsRead(
+          notification.id
+        );
+
+      }
+
+      await loadNotifications();
+
+    } catch (err) {
+
+      console.error(
+        "Error marking all notifications as read:",
+        err
+      );
+
+      setError(
+        "Unable to mark all notifications as read."
+      );
+
+    }
+
+  };
+
+
   return (
+
     <div className="notifications-page">
 
+
       <header className="notifications-header">
+
         <div>
+
           <p className="notifications-label">
             SYSTEM ACTIVITY
           </p>
 
-          <h1>Notifications</h1>
+          <h1>
+            Notifications
+          </h1>
 
           <p>
             Stay updated with rescue operations,
             robot activity and emergency events.
           </p>
+
         </div>
 
-        <button className="mark-read-btn">
+
+        <button
+          className="mark-read-btn"
+          onClick={
+            handleMarkAllAsRead
+          }
+          disabled={
+            unreadCount === 0
+          }
+        >
+
           <CheckCircle2 size={15} />
+
           Mark all as read
+
         </button>
+
       </header>
+
+
 
       <div className="notification-summary">
 
+
         <div className="notification-summary-card">
+
           <div className="notification-summary-icon">
+
             <Bell />
+
           </div>
 
+
           <div>
-            <strong>{notifications.length}</strong>
-            <span>Total Notifications</span>
+
+            <strong>
+              {notifications.length}
+            </strong>
+
+            <span>
+              Total Notifications
+            </span>
+
           </div>
+
         </div>
+
+
 
         <div className="notification-summary-card">
+
           <div className="notification-summary-icon unread">
+
             <Info />
+
           </div>
 
+
           <div>
-            <strong>{unreadCount}</strong>
-            <span>Unread</span>
+
+            <strong>
+              {unreadCount}
+            </strong>
+
+            <span>
+              Unread
+            </span>
+
           </div>
+
         </div>
+
 
       </div>
+
+
 
       <div className="notifications-content">
 
+
         <div className="notifications-title-row">
+
           <div>
-            <h2>Recent Notifications</h2>
-            <span>Latest system updates</span>
+
+            <h2>
+              Recent Notifications
+            </h2>
+
+            <span>
+              Latest system updates
+            </span>
+
           </div>
 
+
           <select>
-            <option>All Notifications</option>
-            <option>Unread</option>
-            <option>Critical</option>
-            <option>Warnings</option>
+
+            <option>
+              All Notifications
+            </option>
+
+            <option>
+              Unread
+            </option>
+
+            <option>
+              Critical
+            </option>
+
+            <option>
+              Warnings
+            </option>
+
           </select>
+
         </div>
 
-        <div className="notification-list">
 
-          {notifications.map((notification) => (
 
-            <div
-              className={`notification-item ${
-                notification.unread ? "unread-item" : ""
-              }`}
-              key={notification.id}
-            >
+        {loading && (
 
-              <div className={`notification-icon ${notification.type}`}>
+          <div className="robot-message">
+            Loading notifications...
+          </div>
 
-                {notification.type === "critical" && (
-                  <ShieldAlert size={19} />
-                )}
+        )}
 
-                {notification.type === "warning" && (
-                  <TriangleAlert size={19} />
-                )}
 
-                {notification.type === "info" && (
-                  <Radio size={19} />
-                )}
 
-                {notification.type === "success" && (
-                  <CheckCircle2 size={19} />
-                )}
+        {error && (
 
-              </div>
+          <div className="robot-error">
+            {error}
+          </div>
 
-              <div className="notification-body">
+        )}
 
-                <div className="notification-heading">
 
-                  <h3>{notification.title}</h3>
 
-                  {notification.unread && (
-                    <span className="unread-badge">
-                      NEW
-                    </span>
-                  )}
+        {!loading &&
+          !error &&
+          notifications.length === 0 && (
 
-                </div>
+            <div className="robot-message">
+              No notification records found.
+            </div>
 
-                <p>{notification.message}</p>
+          )}
 
-                <div className="notification-meta">
 
-                  <span>
-                    <Clock size={12} />
-                    {notification.time}
-                  </span>
 
-                  <span>
-                    <MapPin size={12} />
-                    {notification.location}
-                  </span>
+        {!loading &&
+          !error &&
+          notifications.length > 0 && (
 
-                </div>
+            <div className="notification-list">
 
-              </div>
 
-              <button className="notification-action">
-                View →
-              </button>
+              {notifications.map(
+                (notification) => {
+
+                  const type =
+                    getNotificationType(
+                      notification
+                    );
+
+
+                  return (
+
+                    <div
+                      className={`notification-item ${
+                        !notification.is_read
+                          ? "unread-item"
+                          : ""
+                      }`}
+                      key={
+                        notification.id
+                      }
+                    >
+
+
+                      <div
+                        className={`notification-icon ${type}`}
+                      >
+
+                        {type ===
+                          "critical" && (
+
+                          <ShieldAlert
+                            size={19}
+                          />
+
+                        )}
+
+
+                        {type ===
+                          "warning" && (
+
+                          <TriangleAlert
+                            size={19}
+                          />
+
+                        )}
+
+
+                        {type ===
+                          "info" && (
+
+                          <Radio
+                            size={19}
+                          />
+
+                        )}
+
+
+                        {type ===
+                          "success" && (
+
+                          <CheckCircle2
+                            size={19}
+                          />
+
+                        )}
+
+                      </div>
+
+
+
+                      <div className="notification-body">
+
+
+                        <div className="notification-heading">
+
+                          <h3>
+                            {
+                              notification.title
+                            }
+                          </h3>
+
+
+                          {!notification.is_read && (
+
+                            <span className="unread-badge">
+                              NEW
+                            </span>
+
+                          )}
+
+                        </div>
+
+
+
+                        <p>
+                          {
+                            notification.message
+                          }
+                        </p>
+
+
+
+                        <div className="notification-meta">
+
+
+                          <span>
+
+                            <Clock size={12} />
+
+                            {
+                              formatTime(
+                                notification.created_at
+                              )
+                            }
+
+                          </span>
+
+
+                          <span>
+
+                            <MapPin size={12} />
+
+                            Emergency Zone
+
+                          </span>
+
+
+                        </div>
+
+
+                      </div>
+
+
+
+                      <button
+                        className="notification-action"
+                        onClick={() =>
+                          handleMarkAsRead(
+                            notification.id
+                          )
+                        }
+                      >
+
+                        {notification.is_read
+                          ? "Read ✓"
+                          : "View →"}
+
+                      </button>
+
+
+                    </div>
+
+                  );
+
+                }
+
+              )}
+
 
             </div>
 
-          ))}
+          )}
 
-        </div>
 
       </div>
 
+
     </div>
+
   );
+
 }
+
 
 export default Notifications;

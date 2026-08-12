@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 
 import {
   Activity,
@@ -14,58 +15,37 @@ import {
   XCircle,
 } from "lucide-react";
 
+import { getRobotHealth } from "../services/robotHealthService";
+
 import "./RobotHealth.css";
 
-const robotHealth = [
-  {
-    id: "RS-01",
-    name: "Rescue Scout 01",
-    location: "North Zone",
-    battery: 92,
-    temperature: 38,
-    motor: "Healthy",
-    camera: "Online",
-    gps: "Active",
-    network: "Strong",
-    status: "Healthy",
-  },
-  {
-    id: "RS-02",
-    name: "Rescue Scout 02",
-    location: "Central District",
-    battery: 78,
-    temperature: 41,
-    motor: "Healthy",
-    camera: "Online",
-    gps: "Active",
-    network: "Strong",
-    status: "Healthy",
-  },
-  {
-    id: "RS-03",
-    name: "Rescue Scout 03",
-    location: "East Sector",
-    battery: 64,
-    temperature: 44,
-    motor: "Warning",
-    camera: "Online",
-    gps: "Active",
-    network: "Good",
-    status: "Warning",
-  },
-  {
-    id: "RS-04",
-    name: "Rescue Scout 04",
-    location: "South Zone",
-    battery: 21,
-    temperature: 36,
-    motor: "Offline",
-    camera: "Offline",
-    gps: "Inactive",
-    network: "Weak",
-    status: "Critical",
-  },
-];
+
+function getHealthStatus(robot) {
+  const values = [
+    robot.motor_status,
+    robot.camera_status,
+    robot.gps_status,
+    robot.network_status,
+  ].map((value) => String(value || "").toLowerCase());
+
+  if (
+    values.includes("offline") ||
+    values.includes("inactive") ||
+    values.includes("critical")
+  ) {
+    return "Critical";
+  }
+
+  if (
+    values.includes("warning") ||
+    values.includes("weak")
+  ) {
+    return "Warning";
+  }
+
+  return "Healthy";
+}
+
 
 function StatusBadge({ status }) {
   const isHealthy = status === "Healthy";
@@ -92,25 +72,69 @@ function StatusBadge({ status }) {
   );
 }
 
+
 function RobotHealth() {
+  const [robotHealth, setRobotHealth] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+
+  const loadRobotHealth = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await getRobotHealth();
+
+      console.log("Robot Health API data:", data);
+
+      if (Array.isArray(data)) {
+        setRobotHealth(data);
+      } else {
+        setRobotHealth([]);
+      }
+    } catch (err) {
+      console.error("Failed to load robot health:", err);
+
+      setError(
+        err.response?.data?.detail ||
+          "Unable to load robot health records."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  useEffect(() => {
+    loadRobotHealth();
+  }, []);
+
+
   const healthyCount = robotHealth.filter(
-    (robot) => robot.status === "Healthy"
+    (robot) => getHealthStatus(robot) === "Healthy"
   ).length;
+
 
   const warningCount = robotHealth.filter(
-    (robot) => robot.status === "Warning"
+    (robot) => getHealthStatus(robot) === "Warning"
   ).length;
 
+
   const criticalCount = robotHealth.filter(
-    (robot) => robot.status === "Critical"
+    (robot) => getHealthStatus(robot) === "Critical"
   ).length;
+
 
   return (
     <div className="robot-health-page">
 
       <header className="health-header">
+
         <div>
-          <p className="health-label">SYSTEM MONITORING</p>
+          <p className="health-label">
+            SYSTEM MONITORING
+          </p>
 
           <h1>Robot Health</h1>
 
@@ -124,11 +148,14 @@ function RobotHealth() {
           <span></span>
           LIVE MONITORING
         </div>
+
       </header>
+
 
       <div className="health-summary">
 
         <div className="health-summary-card">
+
           <div className="summary-icon total">
             <Bot />
           </div>
@@ -137,9 +164,12 @@ function RobotHealth() {
             <strong>{robotHealth.length}</strong>
             <span>Total Robots</span>
           </div>
+
         </div>
 
+
         <div className="health-summary-card">
+
           <div className="summary-icon healthy">
             <ShieldCheck />
           </div>
@@ -148,9 +178,12 @@ function RobotHealth() {
             <strong>{healthyCount}</strong>
             <span>Healthy</span>
           </div>
+
         </div>
 
+
         <div className="health-summary-card">
+
           <div className="summary-icon warning">
             <Activity />
           </div>
@@ -159,9 +192,12 @@ function RobotHealth() {
             <strong>{warningCount}</strong>
             <span>Warning</span>
           </div>
+
         </div>
 
+
         <div className="health-summary-card">
+
           <div className="summary-icon critical">
             <XCircle />
           </div>
@@ -170,162 +206,280 @@ function RobotHealth() {
             <strong>{criticalCount}</strong>
             <span>Critical</span>
           </div>
+
         </div>
 
       </div>
 
-      <div className="health-grid">
 
-        {robotHealth.map((robot) => (
-          <div
-            className="health-card"
-            key={robot.id}
-          >
+      {loading && (
+        <div className="health-message">
+          Loading robot health...
+        </div>
+      )}
 
-            <div className="health-card-header">
 
-              <div className="health-robot-icon">
-                <Bot size={25} />
-              </div>
+      {error && (
+        <div className="health-error">
+          {error}
+        </div>
+      )}
 
-              <div className="health-robot-title">
-                <h2>{robot.name}</h2>
 
-                <span>{robot.id}</span>
-              </div>
+      {!loading &&
+        !error &&
+        robotHealth.length === 0 && (
+          <div className="health-message">
+            No robot health records found.
+          </div>
+        )}
 
-              <StatusBadge status={robot.status} />
 
-            </div>
+      {!loading &&
+        !error &&
+        robotHealth.length > 0 && (
 
-            <div className="health-location">
-              <MapPin size={15} />
-              {robot.location}
-            </div>
+          <div className="health-grid">
 
-            <div className="battery-section">
+            {robotHealth.map((robot) => {
 
-              <div className="battery-top">
-                <span>
-                  <Battery size={15} />
-                  Battery Level
-                </span>
+              const status = getHealthStatus(robot);
 
-                <strong>{robot.battery}%</strong>
-              </div>
+              const battery = Number(
+                robot.battery_level || 0
+              );
 
-              <div className="battery-bar">
+              return (
                 <div
-                  className={`battery-fill ${
-                    robot.battery < 30
-                      ? "low"
-                      : robot.battery < 60
-                      ? "medium"
-                      : ""
-                  }`}
-                  style={{
-                    width: `${robot.battery}%`,
-                  }}
-                ></div>
-              </div>
+                  className="health-card"
+                  key={robot.id}
+                >
 
-            </div>
+                  <div className="health-card-header">
 
-            <div className="health-temperature">
+                    <div className="health-robot-icon">
+                      <Bot size={25} />
+                    </div>
 
-              <Thermometer size={18} />
+                    <div className="health-robot-title">
 
-              <div>
-                <span>Temperature</span>
-                <strong>{robot.temperature}°C</strong>
-              </div>
+                      <h2>
+                        Rescue Scout{" "}
+                        {String(robot.robot_id).padStart(
+                          2,
+                          "0"
+                        )}
+                      </h2>
 
-            </div>
+                      <span>
+                        Health ID: {robot.id}
+                      </span>
 
-            <div className="health-checks">
+                    </div>
 
-              <div className="health-check">
-                <Cpu size={16} />
+                    <StatusBadge status={status} />
 
-                <div>
-                  <span>Motor</span>
-                  <strong
-                    className={
-                      robot.motor === "Healthy"
-                        ? "ok"
-                        : "bad"
-                    }
-                  >
-                    {robot.motor}
-                  </strong>
+                  </div>
+
+
+                  <div className="health-location">
+
+                    <MapPin size={15} />
+
+                    Robot ID: {robot.robot_id}
+
+                  </div>
+
+
+                  <div className="battery-section">
+
+                    <div className="battery-top">
+
+                      <span>
+                        <Battery size={15} />
+                        Battery Level
+                      </span>
+
+                      <strong>
+                        {battery}%
+                      </strong>
+
+                    </div>
+
+
+                    <div className="battery-bar">
+
+                      <div
+                        className={`battery-fill ${
+                          battery < 30
+                            ? "low"
+                            : battery < 60
+                            ? "medium"
+                            : ""
+                        }`}
+                        style={{
+                          width: `${battery}%`,
+                        }}
+                      />
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="health-temperature">
+
+                    <Thermometer size={18} />
+
+                    <div>
+
+                      <span>
+                        Temperature
+                      </span>
+
+                      <strong>
+                        {robot.temperature}°C
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="health-checks">
+
+                    <div className="health-check">
+
+                      <Cpu size={16} />
+
+                      <div>
+
+                        <span>
+                          Motor
+                        </span>
+
+                        <strong
+                          className={
+                            String(
+                              robot.motor_status
+                            ).toLowerCase() ===
+                            "healthy"
+                              ? "ok"
+                              : "bad"
+                          }
+                        >
+                          {robot.motor_status}
+                        </strong>
+
+                      </div>
+
+                    </div>
+
+
+                    <div className="health-check">
+
+                      <Camera size={16} />
+
+                      <div>
+
+                        <span>
+                          Camera
+                        </span>
+
+                        <strong
+                          className={
+                            String(
+                              robot.camera_status
+                            ).toLowerCase() ===
+                            "online"
+                              ? "ok"
+                              : "bad"
+                          }
+                        >
+                          {robot.camera_status}
+                        </strong>
+
+                      </div>
+
+                    </div>
+
+
+                    <div className="health-check">
+
+                      <MapPin size={16} />
+
+                      <div>
+
+                        <span>
+                          GPS
+                        </span>
+
+                        <strong
+                          className={
+                            String(
+                              robot.gps_status
+                            ).toLowerCase() ===
+                            "active"
+                              ? "ok"
+                              : "bad"
+                          }
+                        >
+                          {robot.gps_status}
+                        </strong>
+
+                      </div>
+
+                    </div>
+
+
+                    <div className="health-check">
+
+                      <Wifi size={16} />
+
+                      <div>
+
+                        <span>
+                          Network
+                        </span>
+
+                        <strong
+                          className={
+                            String(
+                              robot.network_status
+                            ).toLowerCase() ===
+                            "strong"
+                              ? "ok"
+                              : "bad"
+                          }
+                        >
+                          {robot.network_status}
+                        </strong>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="health-card-footer">
+
+                    <Radio size={14} />
+
+                    Last checked just now
+
+                  </div>
+
                 </div>
-              </div>
-
-              <div className="health-check">
-                <Camera size={16} />
-
-                <div>
-                  <span>Camera</span>
-                  <strong
-                    className={
-                      robot.camera === "Online"
-                        ? "ok"
-                        : "bad"
-                    }
-                  >
-                    {robot.camera}
-                  </strong>
-                </div>
-              </div>
-
-              <div className="health-check">
-                <MapPin size={16} />
-
-                <div>
-                  <span>GPS</span>
-                  <strong
-                    className={
-                      robot.gps === "Active"
-                        ? "ok"
-                        : "bad"
-                    }
-                  >
-                    {robot.gps}
-                  </strong>
-                </div>
-              </div>
-
-              <div className="health-check">
-                <Wifi size={16} />
-
-                <div>
-                  <span>Network</span>
-                  <strong
-                    className={
-                      robot.network === "Weak"
-                        ? "bad"
-                        : "ok"
-                    }
-                  >
-                    {robot.network}
-                  </strong>
-                </div>
-              </div>
-
-            </div>
-
-            <div className="health-card-footer">
-              <Radio size={14} />
-              Last checked just now
-            </div>
+              );
+            })}
 
           </div>
-        ))}
-
-      </div>
+        )}
 
     </div>
   );
 }
+
 
 export default RobotHealth;
